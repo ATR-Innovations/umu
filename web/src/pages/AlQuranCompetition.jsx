@@ -386,7 +386,7 @@ const ORGANIZERS = [
     initials: 'UMU',
   },
   {
-    tier: 'organizer',
+    tier: 'partner',
     name: 'QARI',
     sub: 'Quranic & Arabic Research Institute',
     logo: '/assets/partners/qari.png',
@@ -911,12 +911,18 @@ export default function AlQuranCompetition() {
               title="যাদের উদ্যোগে এই আয়োজন"
             />
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-5">
-            {ORGANIZERS.filter((o) => o.tier === 'organizer').map((org, i) => (
-              <Reveal key={org.name} delay={i * 100} className="h-full">
-                <OrganizerCard org={org} size="lg" />
-              </Reveal>
-            ))}
+          <div className="flex justify-center">
+            <div className="grid w-full max-w-2xl gap-5 md:grid-cols-2">
+              {ORGANIZERS.filter((o) => o.tier === 'organizer').map((org, i) => (
+                <Reveal
+                  key={org.name}
+                  delay={i * 100}
+                  className="h-full md:col-span-2"
+                >
+                  <OrganizerCard org={org} size="lg" />
+                </Reveal>
+              ))}
+            </div>
           </div>
           <div className="grid sm:grid-cols-2 gap-5 mt-5 md:max-w-2xl md:mx-auto">
             {ORGANIZERS.filter((o) => o.tier !== 'organizer').map((org, i) => (
