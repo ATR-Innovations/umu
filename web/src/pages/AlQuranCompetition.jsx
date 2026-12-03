@@ -20,9 +20,10 @@ import { MdEmail, MdUpdate } from 'react-icons/md';
 const COMPETITION = {
   formUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSezexlr1UdR_bdyI2VDAbNzZ7nnbiYYqc2XK9abRdVQO8vDtg/viewform',
-  regEnd: new Date('2026-11-30T23:59:59+06:00'),
-  competitionStart: new Date('2026-12-01T00:00:00+06:00'),
-  competitionEnd: new Date('2027-01-31T23:59:59+06:00'),
+  regStart: new Date('2026-11-15T00:00:00+06:00'),
+  regEnd: new Date('2026-12-05T23:59:59+06:00'),
+  competitionStart: new Date('2026-12-06T00:00:00+06:00'),
+  competitionEnd: new Date('2027-02-06T23:59:59+06:00'),
   poster: '/assets/al-quran-competition-2026.jpg',
   contact: {
     phone: '+8801312143812',
@@ -36,8 +37,9 @@ const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮'
 const toBn = (value) => String(value).replace(/\d/g, (d) => BN_DIGITS[d]);
 const pad2 = (n) => String(n).padStart(2, '0');
 
-// regOpen -> regClosed (gap until Dec 1) -> running -> ended
+// beforeRegistration -> regOpen -> regClosed -> running -> ended
 function getPhase(now) {
+  if (now < COMPETITION.regStart) return 'beforeRegistration';
   if (now <= COMPETITION.regEnd) return 'regOpen';
   if (now < COMPETITION.competitionStart) return 'regClosed';
   if (now <= COMPETITION.competitionEnd) return 'running';
@@ -45,6 +47,12 @@ function getPhase(now) {
 }
 
 const PHASE_INFO = {
+  beforeRegistration: {
+    badge: 'নিবন্ধনের অপেক্ষায়',
+    badgeClass: 'bg-gray-100 text-gray-700',
+    countdownLabel: 'নিবন্ধন শুরু হতে বাকি',
+    target: COMPETITION.regStart,
+  },
   regOpen: {
     badge: 'নিবন্ধন চলছে',
     badgeClass: 'bg-green-100 text-green-800',
@@ -259,7 +267,7 @@ const TIMELINE = [
     key: 'reg',
     icon: FaUserEdit,
     title: 'নিবন্ধন',
-    date: 'শেষ তারিখ: ৩০ নভেম্বর, ২০২৬',
+    date: '১৫ নভেম্বর – ০৫ ডিসেম্বর, ২০২৬',
     activeIn: ['regOpen'],
     doneIn: ['regClosed', 'running', 'ended'],
   },
@@ -267,7 +275,7 @@ const TIMELINE = [
     key: 'run',
     icon: FaBookOpen,
     title: 'প্রতিযোগিতা (অর্থ পাঠ)',
-    date: '০১ ডিসেম্বর, ২০২৬ – ৩১ জানুয়ারি, ২০২৭',
+    date: '০৬ ডিসেম্বর, ২০২৬ – ০৬ ফেব্রুয়ারি, ২০২৭',
     activeIn: ['regClosed', 'running'],
     doneIn: ['ended'],
   },
@@ -337,7 +345,7 @@ const HIGHLIGHTS = [
   {
     icon: FaUsers,
     title: 'সকলেই বিজয়ী',
-    text: 'নির্ধারিত দুই মাসে সম্পূর্ণ অর্থ পাঠ করলেই আপনি বিজয়ী।',
+    text: 'নির্ধারিত সময়সীমার মধ্যে সম্পূর্ণ অর্থ পাঠ করলেই আপনি বিজয়ী।',
   },
   {
     icon: FaGift,
@@ -362,7 +370,7 @@ const RULES = [
   {
     title: 'সাপ্তাহিক আপডেট ও গ্রুপ',
     body: [
-      "০১ ডিসেম্বর, ২০২৬ থেকে প্রতিযোগিতার পড়া শুরু হবে। প্রতি ৭ দিন পরপর কুরআনের শুরু থেকে কোন পর্যন্ত পড়া হয়েছে তা গুগল ফর্মের মাধ্যমে জানাতে হবে। আপডেট জানানোর গুগল ফর্ম সময়মত সরবরাহ করা হবে, ইন শা' আল্লাহ।",
+      "০৬ ডিসেম্বর, ২০২৬ থেকে প্রতিযোগিতার পড়া শুরু হবে। প্রতি ৭ দিন পরপর কুরআনের শুরু থেকে কোন পর্যন্ত পড়া হয়েছে তা গুগল ফর্মের মাধ্যমে জানাতে হবে। আপডেট জানানোর গুগল ফর্ম সময়মত সরবরাহ করা হবে, ইন শা' আল্লাহ।",
       'আপডেট পাওয়ার পর সবার আইডি ও পঠিত মোট আয়াত সংখ্যা উল্লেখ করে একটি পিডিএফ ফাইল তৈরি করে প্রতিযোগীদের Telegram গ্রুপে আপলোড করা হবে। সবাই নিজ ও অন্যের পাঠের অবস্থান জানতে পারবেন; নাম উল্লেখ না থাকায় সবাই একে অপরের কাছে ‘অপরিচিত’ থাকবেন।',
       'নিবন্ধনের পর Telegram ও WhatsApp গ্রুপের লিংক পাওয়া যাবে, নিজ সুবিধামত একটিতে যুক্ত হবেন। ভাই ও বোনদের একই Telegram গ্রুপ থাকবে, তবে সবার নম্বর হাইড থাকবে এবং নিজেদের মধ্যে যোগাযোগ করা যাবে না। WhatsApp এ ভাই ও বোনদের আলাদা গ্রুপ থাকবে। Telegram/WhatsApp একাউন্ট থাকা বাধ্যতামূলক নয়।',
       'এটা যেহেতু কুরআন কেন্দ্রিক আয়োজন, আর পর্দা করা কুরআনেরই নির্দেশনা (২৪:৩১); তাই আমরা প্রত্যাশা করি, সম্মানিত প্রতিযোগীরা নিবন্ধনে সরবরাহকৃত সামাজিক মাধ্যমগুলোর প্রোফাইল পিকচারে পর্দার বরখেলাপ হয় এমন ছবি দিবেন না।',
@@ -371,7 +379,7 @@ const RULES = [
   {
     title: 'বিজয়ী নির্ধারণ',
     body: [
-      'নির্ধারিত দুই মাস সময়ের মধ্যে সম্পূর্ণ কুরআনের অর্থ একবার পাঠকারী সকল প্রতিযোগীই বিজয়ী বলে বিবেচিত হবেন।',
+      'নির্ধারিত সময়সীমার মধ্যে সম্পূর্ণ কুরআনের অর্থ একবার পাঠকারী সকল প্রতিযোগীই বিজয়ী বলে বিবেচিত হবেন।',
       'সময় নিয়ে ধীরে ধীরে বুঝে পড়ার চেষ্টা করুন। এক আপডেট থেকে পরবর্তী আপডেট দেয়ার সময় পর্যন্ত ০৭ পারার বেশি পড়া গৃহীত হবে না।',
     ],
   },
@@ -668,7 +676,7 @@ export default function AlQuranCompetition() {
                 </button>
               </div>
               <p className="mt-4 text-sm text-white/70">
-                নিবন্ধনের শেষ তারিখ: ৩০ নভেম্বর, ২০২৬ · ন্যূনতম ফি ১০০ টাকা
+                নিবন্ধনের শেষ তারিখ: ৫ ডিসেম্বর, ২০২৬ · ন্যূনতম ফি ১০০ টাকা
               </p>
             </div>
             <div className="lg:col-span-5">
